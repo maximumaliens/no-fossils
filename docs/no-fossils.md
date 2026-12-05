@@ -33,6 +33,16 @@ Set these once for your project. The rest of the document refers to them by role
 - **The main branch**: the branch that finished work lands on.
 - **The handover folder**: `docs/` by default. Change the paths below if yours differs.
 
+### This project's settings
+
+Write your answers here. The agent reads this block each time a skill runs.
+
+- **The owner**:
+- **The tracker**:
+- **Who files tracker entries**:
+- **The main branch**:
+- **The handover folder**: `docs/`
+
 ### Example: GitHub Issues as the tracker
 
 - **Citing an entry**: the issue number and its URL, such as `#41`.
@@ -59,6 +69,12 @@ correction the entry lacks, including "this entry's text is stale") stays on the
 until the tracker says it too. When one lookup cannot show that the entry carries all of it,
 the row stays. Reason: one preload on the originating project carried 88 rows, closed none,
 and found that 25 of them were backlog the tracker already held.
+
+Every row carries a short ID, such as `A3`. The agent gives the ID where the row first
+appears: in the handover that raises it, or in the preload that finds it. An ID is never
+changed and never reused, even after its row has left. Handovers and notes cite a row by
+its ID together with its plain-language name, and preload matches rows across ledgers by
+ID, not by wording.
 
 The ledger is an interim record, not a permanent one. Its length shows how much is waiting
 for a permanent home. It shrinks when items are filed, decided or finished, never because
@@ -128,7 +144,7 @@ Sections in this order; omit an empty one. Actionable continuity first, chronolo
    and the single next action.
 3. **Written for** and the starting point (procedure step 1), by path when it is a
    session-start note. Note any tool that was unavailable. The opening block also states,
-   when they exist, the **Top priority** (the owner's standing decision) and the
+   when they exist, the **Top priority** (the owner's standing decision, with its date) and the
    **Time-bound** steps with their dates.
 4. **Goal** the session was working toward.
 5. **Repo state at write**: branch, HEAD, unpushed count, tree cleanliness, worktrees.
@@ -209,8 +225,8 @@ inherited task.
       by path. The opening also carries the top priority and the time-bound steps from the
       handover.
    2. **Repo state now** and drift (step 2).
-   3. **Outstanding items reviewed** (step 3): one row per item with its ID or technical
-      name, a plain-language line saying what it is and what remains to be done or decided,
+   3. **Outstanding items reviewed** (step 3): one row per item with its ID (see *What
+      the ledger holds*), a plain-language line saying what it is and what remains to be done or decided,
       the verdict, and the evidence or reason. The plain-language line is written from the
       evidence step 3 already gathered; it never prompts a further lookup. This table is the
       ledger the next handover carries (procedure step 2); rows marked *omitted by the

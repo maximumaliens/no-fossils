@@ -106,6 +106,9 @@ adjust the skills path for another agent.
 3. Open your copy of `docs/no-fossils.md` and fill in **Project settings**: who the owner
    is, what the tracker is and how to cite an entry, and your main branch.
 
+Install on your main branch. A branch created before the install has no skill files, so
+`/deload` and `/preload` are unknown commands there until you merge or rebase it.
+
 Handovers and session-start notes are written to `docs/`. Whether you commit them is up to
 you.
 

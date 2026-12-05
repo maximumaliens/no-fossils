@@ -214,7 +214,10 @@ inherited task.
       the verdict, and the evidence or reason. The plain-language line is written from the
       evidence step 3 already gathered; it never prompts a further lookup. This table is the
       ledger the next handover carries (procedure step 2); rows marked *omitted by the
-      handover* keep the mark. Rows leaving at this preload (done, superseded, held by the
+      handover* keep the mark. A row that first appears at this preload is marked *new*. A row whose
+      verdict differs from the previous ledger's shows the previous verdict beside the new
+      one. These two marks describe this preload only; the next handover does not carry
+      them. Rows leaving at this preload (done, superseded, held by the
       tracker) are listed once in their own table with their evidence and are not carried
       again.
    4. **Direction** or **question** (step 4).
@@ -225,7 +228,8 @@ inherited task.
 6. **Report the path and stop.** The reply names the note's path and then gives, in this
    order: the top priority; the time-bound steps; drift; what changed since the last preload
    (rows that left and why, rows whose verdict changed, new rows); the direction or question.
-   It does not list unchanged rows; the full table is in the note. A row ID never appears
+   It does not list unchanged rows; the full table is in the note. Everything in the reply
+   is read from the note: the reply states nothing the note does not carry. A row ID never appears
    without its plain-language name. The preload checks above and the saved note are the
    whole of the skill's work. Await the owner's next instruction; the direction recorded in
    step 4 is not that instruction.

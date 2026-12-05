@@ -2,7 +2,8 @@
 
 > Invented example. It shows the four things preload exists to do: confirm a finished row on
 > evidence, let a row go to the tracker, catch a row the handover dropped, and admit what it
-> could not check.
+> could not check. Rows marked *new* first appear at this preload, and a changed verdict
+> shows what it was before.
 
 Handover read: `docs/handover-2025-03-04-duplicates-fixed-cache-started.md`.
 Previous ledger read: `docs/session-start-2025-03-03-offline-cache.md`.
@@ -31,15 +32,15 @@ previous ledger. Seven distinct rows, plus the question.
 | A2 | **Offline cache for tide tables.** Reads work; expiry and the settings toggle remain. | still open | branch `offline-cache` is not merged into `main` |
 | B2 | **Does export need CSV as well as JSON?** Question for the owner, unanswered. *Omitted by the handover.* | still open (question) | on the previous ledger; absent from the handover; no answer in either Corrections section |
 | C1 | **Was the staging server restarted after the config change?** | unresolved | needs a read on the staging host, which this session cannot reach |
-| N1 | **`test_spring_tide_rounding` failed once in five runs.** Not investigated, not filed. | still open (unfiled) | no tracker issue names the test |
-| Q1 | **One cache file per station, or a single file?** Question for the owner; the handover leans to one per station. | still open (question) | no decision recorded in the handover |
+| N1 | **`test_spring_tide_rounding` failed once in five runs.** Not investigated, not filed. *New.* | still open (unfiled) | no tracker issue names the test |
+| Q1 | **One cache file per station, or a single file?** Question for the owner; the handover leans to one per station. *New.* | still open (question) | no decision recorded in the handover |
 
 ### Rows leaving the ledger at this preload
 
 | # | Item | Verdict | Evidence |
 |---|---|---|---|
-| A1 | **Station search returns duplicates** | done | commit `e3f5a10` is on `main` and changes `search/dedupe.py` |
-| B1 | **Timezone label is wrong for stations across the date line** | held by the tracker | issue #41, opened 2025-03-04 by the owner, describes the fault and the fix wanted; it says everything the row said |
+| A1 | **Station search returns duplicates** | done (was: still open) | commit `e3f5a10` is on `main` and changes `search/dedupe.py` |
+| B1 | **Timezone label is wrong for stations across the date line** | held by the tracker (was: still open, unfiled) | issue #41, opened 2025-03-04 by the owner, describes the fault and the fix wanted; it says everything the row said |
 
 ## Direction
 

@@ -6,9 +6,9 @@ disable-model-invocation: true
 ---
 
 Set this session down so the next one can lift it. This is the writing end of
-`docs/no-fossils.md`; `/preload` is the reading end.
+`no-fossils.md`, the procedure file beside this one; `/preload` is the reading end.
 
-Follow the **Procedure** section of `docs/no-fossils.md` step by step: name the starting
+Follow the **Procedure** section of `no-fossils.md` step by step: name the starting
 point (this session's session-start note), keep the narrative to what happened in this
 session, place every ledger row from that note (finished rows under work done, rows the
 owner closed under decisions, all others under unfinished work, marked *untouched* where
@@ -23,3 +23,6 @@ Two limits hold throughout. A handover does no new investigation: where a check 
 it records the need as a ledger row or marks the claim *unverified*. And no row is dropped
 for being old, untouched or dull: a row leaves the ledger only at preload, on evidence. The
 owner decides whether the file is committed.
+
+The project's settings (owner, tracker, main branch) are in `docs/no-fossils-settings.md`.
+Read it first. Where it is missing, say so and use the defaults the procedure gives.

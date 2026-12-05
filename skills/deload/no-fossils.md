@@ -20,28 +20,39 @@ an open item needs the owner's word first.
 
 ## Project settings
 
-Set these once for your project. The rest of the document refers to them by role.
+A project's own answers live in `docs/no-fossils-settings.md` in that project, not in this
+file. An installer update replaces this file, and both skills carry a copy of it, so
+anything written here would be lost or would have to be written twice.
+
+The settings file answers five things. The rest of this document refers to them by role.
 
 - **The owner**: the person who makes decisions, gives corrections and closes items. Where
   this document says "the owner", an agent never stands in.
 - **The tracker**: the project's permanent list of issues and tasks. It can be an issue
-  system or a file in the repository. Name it here, and say how an entry is cited (an issue
-  number and URL, or an entry ID and line).
-- **Who files tracker entries**: say here whether the agent may open entries itself or
-  whether only the owner does. The procedure works either way. Where this line is left
-  blank, the agent asks before it files anything.
+  system or a file in the repository. The settings name it and say how an entry is cited
+  (an issue number and URL, or an entry ID and line).
+- **Who files tracker entries**: whether the agent may open entries itself or whether only
+  the owner does. The procedure works either way.
 - **The main branch**: the branch that finished work lands on.
-- **The handover folder**: `docs/` by default. Change the paths below if yours differs.
+- **The handover folder**: `docs/` by default. Where it differs, the paths below change
+  with it.
 
-### This project's settings
+The settings file has this shape:
 
-Write your answers here. The agent reads this block each time a skill runs.
+```markdown
+# NoFossils settings
 
 - **The owner**:
 - **The tracker**:
 - **Who files tracker entries**:
 - **The main branch**:
 - **The handover folder**: `docs/`
+```
+
+Where the file is missing, or a line in it is blank, the skill says so in its report and
+uses these defaults: the owner is the person in the session; no tracker is named, so no row
+leaves as held by the tracker; the agent asks before it files anything; the main branch is
+the repository's default branch; the handover folder is `docs/`.
 
 ### Example: GitHub Issues as the tracker
 

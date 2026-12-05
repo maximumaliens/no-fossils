@@ -6,9 +6,9 @@ disable-model-invocation: true
 ---
 
 Read a handover, check the repository against it, record where things stand, and stop. This
-is the reading end of `docs/no-fossils.md`; `/deload` is the writing end.
+is the reading end of `no-fossils.md`, the procedure file beside this one; `/deload` is the writing end.
 
-Follow the **Preload** section of `docs/no-fossils.md` step by step: select and read the
+Follow the **Preload** section of `no-fossils.md` step by step: select and read the
 handover and the previous session-start note, take the five repo-state reads and report
 drift, review every row of the ledger (the handover's lists and the previous note's rows
 together) with one lookup each against direct evidence, fix the direction, write the
@@ -26,3 +26,6 @@ as done, superseded or held by the tracker, each shown once in the note; a row t
 dropped is reviewed and marked, so the drop is visible. After the note is saved and
 reported, stop and await the owner's next instruction. Appending to the note's Corrections
 section is the one edit made to it later in the session.
+
+The project's settings (owner, tracker, main branch) are in `docs/no-fossils-settings.md`.
+Read it first. Where it is missing, say so and use the defaults the procedure gives.

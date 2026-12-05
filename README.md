@@ -19,8 +19,9 @@ the rules ask for evidence.
 
 ```markdown
 ## Handovers
-Handovers follow `docs/no-fossils.md`. `/deload` writes one; `/preload` reads the newest
-and writes the session-start note.
+Handovers follow the NoFossils procedure (`no-fossils.md` in the `deload` and `preload`
+skill folders). `/deload` writes one; `/preload` reads the newest and writes the
+session-start note. Project settings are in `docs/no-fossils-settings.md`.
 
 ## Evidence before claims
 Report a fact only from a direct read: a command's output, a file, a tracker entry.
@@ -90,21 +91,40 @@ need. A single-file handoff skill will serve you better.
 
 | Path | What it is |
 |---|---|
-| `docs/no-fossils.md` | The procedure. Both skills follow it; it holds every rule. |
-| `skills/deload/SKILL.md` | Writes the handover at the end of a session. |
-| `skills/preload/SKILL.md` | Reads the handover at the start of the next session, checks the ledger and writes the session-start note. |
+| `skills/deload/` | The skill that writes the handover at the end of a session. |
+| `skills/preload/` | The skill that reads the handover at the start of the next session, checks the ledger and writes the session-start note. |
+| `no-fossils.md` in each skill folder | The procedure. It holds every rule. The two copies are identical, so each skill works on its own. |
 | `examples/` | One invented cycle: a session-start note, the handover written from it, and the next session-start note. |
 
 ## Install
 
-These steps copy three files into your project. They assume Claude Code's skill layout;
-adjust the skills path for another agent.
+1. Install the two skills. Either run the skills installer in your project:
 
-1. Copy `skills/deload` and `skills/preload` into your project's `.claude/skills/` folder.
-2. Copy `docs/no-fossils.md` to `docs/no-fossils.md` in your project. The skills look for it
-   at that path.
-3. Open your copy of `docs/no-fossils.md` and fill in **Project settings**: who the owner
-   is, what the tracker is and how to cite an entry, and your main branch.
+   ```bash
+   npx skills add maximumaliens/no-fossils
+   ```
+
+   or copy the `skills/deload` and `skills/preload` folders into your project's skills
+   folder by hand. For Claude Code that is `.claude/skills/`. Each folder carries its own
+   copy of the procedure, so there is nothing else to copy.
+2. Create `docs/no-fossils-settings.md` in your project with your answers:
+
+   ```markdown
+   # NoFossils settings
+
+   - **The owner**:
+   - **The tracker**:
+   - **Who files tracker entries**:
+   - **The main branch**:
+   - **The handover folder**: `docs/`
+   ```
+
+   The **Project settings** section of `no-fossils.md` explains each line and gives a
+   worked example for GitHub Issues. Without this file the skills still run, on cautious
+   defaults, and say that it is missing.
+
+Keep your answers in that file and not in `no-fossils.md`: updating the skills replaces
+the procedure file.
 
 Install on your main branch. A branch created before the install has no skill files, so
 `/deload` and `/preload` are unknown commands there until you merge or rebase it.

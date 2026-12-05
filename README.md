@@ -5,6 +5,48 @@
 NoFossils is a pair of skills for AI coding agents, `/deload` and `/preload`, built around
 one idea: a ledger of open work that is re-checked at the start of every session.
 
+## How I use it
+
+The skills hold the rules. How faithfully an agent keeps them depends on what surrounds
+them. This is the setup they were developed in, and the one I recommend.
+
+**A top-tier model.** I run these on Claude Opus 5.5 or above. The agent is typically used 
+as a 'coordinator' rather than a build or verify agent. The procedure is long and strict.
+A smaller model is more likely to skip a row, or to accept the last handover's word where
+the rules ask for evidence.
+
+**Project instructions that back the same habits.** These are adapted from my project's CLAUDE.md:
+
+```markdown
+## Handovers
+Handovers follow `docs/no-fossils.md`. `/deload` writes one; `/preload` reads the newest
+and writes the session-start note.
+
+## Evidence before claims
+Report a fact only from a direct read: a command's output, a file, a tracker entry.
+Otherwise label it unverified. A statement in an agent-written document, a handover
+included, is a claim and not evidence.
+
+## Owner decisions
+The owner's recorded decisions stand. Where you believe one should change, name the
+conflict and propose the change. Adopt it only once the owner agrees.
+
+## When corrected
+State the corrected premise in one line and continue the work. Add the correction to the
+session-start note's Corrections section.
+
+## Nothing leaves silently
+Never drop, close or merge an open item without evidence or the owner's word.
+```
+
+**An owner who is present.** Preload stops and waits for me, and I correct drift when I see
+it. The method assumes a human who decides; it is not built to run unattended.
+
+**A tracker whose entries can be cited.** A row can only leave to the tracker when an entry
+can be pointed at and read.
+
+**A clear after every preload.** See the tip under *Use*.
+
 ## The problem
 
 If you like to use a single agent session as a coordinator, your CTO, your ideas man/woman, or your best friend, you want a multi-dimensional

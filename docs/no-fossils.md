@@ -14,6 +14,10 @@ Two ends, one procedure. `/deload` writes a handover at the end of a session; `/
 reads one at the start and writes the **session-start note**. This document owns scope,
 location, naming, layout and labels for both; where a skill's text differs, this document wins.
 
+Each skill writes one file: `/deload` the handover, `/preload` the session-start note.
+Neither changes anything else. Filing a tracker entry, committing, cleaning up, or acting on
+an open item needs the owner's word first.
+
 ## Project settings
 
 Set these once for your project. The rest of the document refers to them by role.
@@ -23,8 +27,24 @@ Set these once for your project. The rest of the document refers to them by role
 - **The tracker**: the project's permanent list of issues and tasks. It can be an issue
   system or a file in the repository. Name it here, and say how an entry is cited (an issue
   number and URL, or an entry ID and line).
+- **Who files tracker entries**: say here whether the agent may open entries itself or
+  whether only the owner does. The procedure works either way. Where this line is left
+  blank, the agent asks before it files anything.
 - **The main branch**: the branch that finished work lands on.
 - **The handover folder**: `docs/` by default. Change the paths below if yours differs.
+
+### Example: GitHub Issues as the tracker
+
+- **Citing an entry**: the issue number and its URL, such as `#41`.
+- **One lookup per row**: `gh issue view <number> --json state,stateReason,title,body`.
+  A row's lookup reads that one issue and nothing else.
+- **Held by the tracker**: an open issue whose title, body and comments carry everything
+  the row says, including what remains to be done or decided.
+- **Done**: an issue closed as completed, or the commit or pull request that closed it.
+- **Superseded**: an issue closed as not planned. That is the owner's closing decision.
+- **Access**: the agent needs the `gh` tool installed and signed in, and network access.
+  Where it has neither, a tracker lookup is recorded as **unresolved** with that reason. It
+  is never guessed.
 
 ## What the ledger holds
 

@@ -165,9 +165,9 @@ jobs:
 
 ## Status
 
-This is a first public draft. The rules have had months of daily use on one project. The
-generic wording in this repository is new, and reports of where it is unclear are welcome
-as issues.
+This is an early public release. The rules have had months of daily use on one project. The
+generic wording in this repository is newer. It has been run through three full cycles in
+scratch projects, and reports of where it is unclear are welcome as issues.
 
 ## Credit
 

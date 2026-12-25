@@ -130,11 +130,13 @@ a session stopped mentioning them.
    during the session, goes in its own section.
 
 6. **Cross-check** the draft against the conversation for unfinished plans, agreed next
-   steps and the owner's latest corrections. Each thing the re-read finds goes in one of
-   three places. An open item becomes a ledger row under unfinished work. A claim the session
-   could not check is marked *unverified* where it is made, saying what was not read or run.
-   A question for the owner goes under unresolved questions. There is no separate list of
-   gaps.
+   steps and the owner's latest corrections. It also re-reads the files this session edited
+   for markers the session wrote saying work is unwritten or unfinished (a `TODO`, a stub, a
+   comment such as "not yet written"). Each one is an open item unless a row already covers
+   it. Each thing the re-read finds goes in one of three places. An open item becomes a
+   ledger row under unfinished work. A claim the session could not check is marked
+   *unverified* where it is made, saying what was not read or run. A question for the owner
+   goes under unresolved questions. There is no separate list of gaps.
    Done when nothing the re-read found is left outside those three places.
 
 7. **Report the path.** The owner decides whether the file is committed.
